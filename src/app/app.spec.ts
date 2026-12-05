@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 import { LINKS } from './data/links';
 import { Header } from './components/header/header';
 import { hasThemeInitScript } from '@vinicgobbi/ui/theme';
+import { hasSeasonalInitScript } from '@vinicgobbi/ui/seasonal';
 import indexHtml from '../index.html' with { loader: 'text' };
 
 describe('App', () => {
@@ -50,5 +51,9 @@ describe('App', () => {
 
   it('o index.html traz o script anti-flash do tema da versão instalada de @vinicgobbi/ui', () => {
     expect(hasThemeInitScript(indexHtml)).toBe(true);
+  });
+
+  it('o index.html traz o script anti-flash das datas da versão instalada de @vinicgobbi/ui', () => {
+    expect(hasSeasonalInitScript(indexHtml)).toBe(true);
   });
 });
